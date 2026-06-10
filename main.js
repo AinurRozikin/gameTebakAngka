@@ -1,21 +1,29 @@
-// user memasukkan nilai
-const userInput = parseInt(prompt('masukkan angka yang ingin anda tebak'));
-// komputer memasukkan nilai
-let tebakanKomputer = Math.floor(Math.random() * userInput) + 1;
-// user menebak
-console.log(`${tebakanKomputer}`);
-let tebakanUser = parseInt(prompt('masukkan tebakan angka'));
-let jumlahTebakan = 1;
+// User input tebakan
+let percobaan = 0;
+let inputUser = parseInt(prompt('Masukkan tebakan angka max 5 percobaan'));
 
-// hasil tebakan benar atau salah
-while (tebakanUser !== tebakanKomputer) {
-    jumlahTebakan++
-    if (tebakanUser >= tebakanKomputer){
-        tebakanUser = parseInt(prompt('tebakan anda terlalu besar'));
-    }else{
-        tebakanUser = parseInt(prompt('tebakan anda terlalu kecil'));
-    }
+// Komputer memilih angka acak
+let inputKomputer = Math.floor(Math.random() * inputUser) + 1;
+
+// Menampilkan tebakan
+console.log(inputKomputer);
+
+// validasi & max 5
+while (true) {
     
+    percobaan++
+    if (inputUser !== inputKomputer && inputUser < inputKomputer && percobaan < 5) {
+        inputUser = parseInt(prompt(`Tebakan anda terlalu kecil ${inputUser} dengan banyak percobaan adalah ${percobaan}`));
+    }else if(inputUser !== inputKomputer && inputUser > inputKomputer && percobaan < 5) {
+       inputUser = parseInt(prompt(`Tebakan anda terlalu besar ${inputUser} dengan banyak percobaan adalah ${percobaan}`));
+    }else if (inputUser !== inputKomputer && percobaan === 5){
+        alert('Anda gagal percobaan sudah 5 kali');
+        break;
+    }else {
+        alert(`Tebakan anda benar "${inputUser}" dengan banyak percobaan adalah ${percobaan}`);
+        break;
+    }
 }
 
-alert(`Selamat tebakan anda benar dengan ${jumlahTebakan} percobaan`);
+
+// Menampilkan percobaan berapa kali
